@@ -25,3 +25,7 @@
 
 ## Work authorisation notes
 - Candidates who need a visa should check whether the employer appears on the UK government's register of licensed sponsors (published on gov.uk), and whether the role meets current Skilled Worker salary and skill thresholds, which change. Treat sponsorship as unknown unless the listing states it.
+
+## Cover letters
+- Often requested, and often optional on ATS forms.
+- Public-sector, NHS, charity and university roles usually ask for a supporting statement instead. It must answer the person specification criterion by criterion, so tag it `CL: prompt "answer the person specification"`.

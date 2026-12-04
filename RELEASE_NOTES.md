@@ -1,5 +1,36 @@
 # Job Hunt Agent — Release notes
 
+# v1.2.0 — Cover letters, end to end
+
+**Release date:** 2026-12-05
+**Git tag:** `v1.2.0`
+**License:** MIT
+**Status:** Feature release. Profiles made under v1.1.0 keep working unchanged.
+
+## Highlights
+
+1. **Cover-letter detection.** Every job description gets a tag while the batch reads it: `CL: required`, `CL: prompt "<ask>"`, `CL: optional` or `CL: unknown`, plus `apply: email <address>` for email applications. The run report counts them.
+2. **`cover_letters: always | when-asked`.** Under `when-asked`, letters are drafted when a listing asks for one, and on the spot when a form shows a cover-letter field.
+3. **Every portal slot covered.** Each letter ships as an upload file (PDF, or Word when the portal needs it), paste-ready text with a character count cut to the form's limit, and a cover email with a subject line for email applications.
+4. **Built from the posting, with no fabrication.** Letters are written from a map of the posting's top requirements to confirmed profile lines. Motivation, praise of the employer and feelings must come from the user or the research. A central gap is named honestly, not hidden or relabelled.
+5. **Reads like a person wrote it.** A check against AI tells (stock phrases, contrast frames, triplets, punchline paragraphs, generic sentences). The user's voice notes win. An installed de-AI skill runs as a last pass, followed by a fresh truth check.
+6. **Operator and guided fill.** A new `COVER LETTER` stop: the operator uploads or pastes only the approved letter. Every cover-letter field it meets is recorded in the ATS playbook and the candidate's memory.
+
+## Tested
+
+Blind A/B against v1.1.0's `tailor` on five postings for a fictional candidate (required letter, prompt, 1,500-character Indeed box, email application, stretch role). After three fixes found in the first round, v1.2.0 won all five cases with zero factual fabrications and no stock AI phrases. Caveats: one letter per case per version, and graded by a model.
+
+## Upgrading from v1.1.0
+
+Nothing changes until you opt in. A `rules.md` without a `cover_letters` line runs `always`, so a letter is still drafted for every APPLY role. Add `cover_letters: when-asked` to draft only when asked.
+
+## Current limitations
+
+- The operator's cover-letter stop has not yet been tested on a live portal.
+- Most job-board listings (Indeed, Naukri) don't say up front whether they want a letter, so many rows stay `CL: unknown` until the form is opened.
+
+---
+
 # v1.1.0 — Agents, candidate memory and guided fill
 
 **Release date:** 2026-11-17

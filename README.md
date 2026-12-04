@@ -89,6 +89,7 @@ job-hunt/
 | `Match my resume to this JD` | Estimated ATS Compatibility, gaps, safe keywords, and DO NOT ADD list |
 | `Build me a resume` | Creates a resume from confirmed profile facts |
 | `Tailor my application for #12` | Resume and cover letter drafts for tracker row 12 |
+| `Write a cover letter for #12` | Letter as an upload file (PDF or Word), paste-ready text with a character count, and a cover email when the listing says to apply by email |
 | `What should I do today?` | Pipeline review: approvals, follow-ups, interviews |
 | `Prep me for the interview at Acme` | Company brief, likely questions, stories from your real experience |
 | `Raise my salary floor to 45,000` | Edits rules.md |
@@ -139,6 +140,8 @@ When a portal won't let the agent fill it (LinkedIn Easy Apply, Naukri, bot wall
 The lead stays the only writer to your tracker, profile and memory, so nothing an agent reads on the web gets saved without a check.
 
 **Lite** mode runs everything in one thread with batches of five. Pick it for free or low-limit plans; setup asks. If agents can't start on your platform, the run drops to lite on its own and tells you.
+
+**Cover letters.** Every listing gets a cover-letter tag when the batch reads it: required, a prompt the letter must answer, optional, or unknown. Set `cover_letters: always` to get a letter for every role worth applying to, or `when-asked` to get one only when a listing or form asks. Each letter is built from the posting's own requirements, paired with facts from your confirmed profile. Nothing gets invented, including motivation or praise for the employer, and the letter is checked against the stock phrases and patterns that make AI writing obvious. When a form shows a cover-letter field nobody expected, the agent stops, the lead drafts a letter for that exact field (its prompt, limit and file type), and you approve it. The request then goes into the playbook and memory, so the next run knows which portals and companies ask. Letters stay with the lead rather than a separate agent, because they need your profile, your voice notes and the company research the lead already holds.
 
 **Candidate memory.** Each profile keeps a `memory.md`: notes on how you write (from samples you confirm), what you changed in past drafts, what happened at each company, and screening questions you've seen. Drafts follow your voice; the memory never adds a claim to your profile. The point is applications you'd recognise as your own, filed by you.
 

@@ -27,3 +27,6 @@ Contributors: copy this file to `<region-slug>.md`, fill every section, and open
 
 ## Work authorisation notes
 - How to check whether an employer can sponsor, if relevant:
+
+## Cover letters
+- How often listings here require one, what they are called locally, expected length and format, and any local form (supporting statement, motivation letter).

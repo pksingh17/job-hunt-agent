@@ -25,6 +25,10 @@ Confidence: high | medium | low
 ## Resume parsing
 - [what it pre-fills, what it usually gets wrong]
 
+## Cover letter
+- Field: upload / text box / both / none seen | page: [name]
+- Required: yes / no / varies by tenant | limit: [n] | file types: [list]
+
 ## Free-text questions seen
 - "[question]" | limit [n] | required y/n   # the question only, never an answer
 

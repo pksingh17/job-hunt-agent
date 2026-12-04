@@ -21,3 +21,6 @@ Use when no specific pack exists, alongside any local knowledge the user gives d
 - Interviews conducted only over chat apps, offers without an interview
 - Requests for ID or bank details before a written offer
 - Company with no verifiable address, site or employees
+
+## Cover letters
+- Read the listing: tag it `CL: required`, `prompt`, `optional` or `unknown`. An optional slot is worth filling for writing-heavy, academic, nonprofit and international roles.

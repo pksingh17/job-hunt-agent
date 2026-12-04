@@ -12,6 +12,7 @@ autonomy: draft            # research-only | draft | assisted-apply
 board_apply: guided        # guided (user fills job-board forms with a fill card) | assist (agent fills them too; account risk)
 mode: full                 # full (agents, parallel research) | lite (single thread, for free or low-limit plans)
 batch_size: 15             # lite mode caps this at 5
+cover_letters: always      # always (every APPLY role gets one) | when-asked (only when the listing or the form asks)
 max_posting_age_days: 30
 weights: {role: 25, skills: 15, growth: 15, comp: 15, company: 10, reviews: 10, worklife: 5, location: 5}
 thresholds: {priority: 80, apply: 70, review: 60}

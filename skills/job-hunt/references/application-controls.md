@@ -38,6 +38,7 @@ Whoever fills the form, the `application-operator` agent in full mode or the lea
 - **Job-board-hosted apply flows** (LinkedIn Easy Apply, Indeed Apply, Naukri and similar): under `board_apply: guided` (the default) the user fills them with the lead guiding through `references/guided-fill.md`. Under `board_apply: assist` the user opens the flow, the agent fills it under these same stops, and the user sends. A profile without a `board_apply` line keeps the behaviour it was set up with: `assist` when its autonomy is `assisted-apply` (as in v1.0.0), `guided` otherwise. Mention the new setting once.
 - **Self-ID questions**: left blank for the user, always.
 - **Free-text questions**: drafted with `tailor`, approved by the user, pasted exactly as approved.
+- **Cover letters**: uploaded or pasted exactly as approved. A cover-letter field the approved materials don't cover is a stop for the lead: none drafted, a prompt of its own, text over the limit, or a file type the slot won't take.
 - **Assessments and video interviews**: the user's to do.
 - **Resume parsing**: every pre-filled value is checked against the profile and corrected, and each correction is reported.
 - **The review screen**: every field shown to the user before they submit.

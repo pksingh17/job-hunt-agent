@@ -45,6 +45,14 @@ Use the environment's web search and page reading, and a browser tool where one 
 
 Open and read the full job description before you score anything. A search snippet is not a JD. If the full JD will not load, log the role with `status: Found`, note "JD unreadable" in Notes, and do not score it.
 
+**Tag the cover-letter signal while the JD is open.** Start Notes with exactly one tag:
+- `CL: required`: the listing says to include, attach or send a cover letter, or that applications without one will not be considered.
+- `CL: prompt "<the ask, in a few words>"`: the listing tells the letter what to cover ("tell us why you want to work in climate", "address each point of the person specification").
+- `CL: optional`: the listing offers a letter without asking for one.
+- `CL: unknown`: the listing says nothing. This is common, and the application form usually decides.
+
+If the listing says to apply by email, add `apply: email <address>` after the tag. These tags let the batch know which applications need a letter before anyone opens a form.
+
 ## 3. Filter, then de-duplicate
 
 Apply the hard filters in `rules.md` first. A hard-filter failure means `decision: SKIP`, scores left blank, and the failed filter named in `hard_filter`. Hard filters are absolute. If the user wants an exception, they edit the rule.
@@ -99,7 +107,7 @@ Read `references/application-controls.md` before any application step. The profi
 - `research-only`: stop after logging.
 - `draft` (default): for each APPLY and PRIORITY APPLY role:
   1. `resume-lab`, JD Match mode: score the chosen variant against the full JD and save the report to `profiles/<slug>/resume-lab/<company>-<role>-match.md`. This yields the safe keywords, the real gaps and the DO NOT ADD list.
-  2. `tailor`: draft the resume, cover letter and form answers using that report, saved under `profiles/<slug>/applications/`.
+  2. `tailor`: draft the resume and form answers using that report, plus the cover letter whenever the cover-letter rule below calls for one, saved under `profiles/<slug>/applications/`.
   3. `resume-lab`, Improvement Pass (optional, worth it for PRIORITY APPLY): before/after compatibility plus a final truth audit.
   4. Set status `Drafted`. The user submits.
 
@@ -112,6 +120,12 @@ Read `references/application-controls.md` before any application step. The profi
   - **Guided fill**: for job-board-hosted flows under `guided`, portals that block automation, platforms without a browser tool, or whenever the user prefers to fill it themselves, follow `references/guided-fill.md`. Under `draft`, offer it once the drafts are ready: "Want me to walk you through the form?"
   - Either way, the user presses submit. Set `Applied` only after the user says the application went through.
 
+**Cover letters.** `rules.md` sets `cover_letters: always` or `cover_letters: when-asked`. A profile without the line runs `always`, which is how earlier versions worked.
+- `always`: every APPLY and PRIORITY APPLY role gets a letter at the draft stage.
+- `when-asked`: draft one at the draft stage only for `CL: required`, `CL: prompt` or `apply: email`. For everything else, draft it the moment a form shows a cover-letter field. The operator reports that as COVER LETTER, and in guided fill the user tells you.
+- A letter for a `CL: prompt` role must answer the prompt. Every letter ships in the upload, paste and (for email routes) email formats that `tailor` describes, so any slot a portal offers can take it.
+- When a form shows a cover-letter field the listing never mentioned, replace the row's `CL: unknown` with what the form showed (`required` or `optional`, plus any prompt). Record the field in the ATS playbook and the request in `memory.md`. This is how the batch learns which portals and companies ask.
+
 ## 9. Close the batch
 
 Save a short run report to `profiles/<slug>/runs/<date>-batch.md` and show it to the user:
@@ -120,9 +134,10 @@ Save a short run report to `profiles/<slug>/runs/<date>-batch.md` and show it to
 - the strongest three to five matches, each with one line on why
 - roles waiting on the user's approval, with the trigger for each
 - recurring gaps across the batch, such as a skill or credential many JDs asked for, so the user can decide whether to close it
+- cover letters: how many roles are tagged `required`, `prompt`, `optional`, `unknown` and `apply: email`, how many letters were drafted, and which ones are still waiting on the user
 - evidence caveats, such as review sites that blocked access
 - the next action you recommend
 
 Keep it short. The tracker holds the detail.
 
-Then update `memory.md`: one Company history line per role that was drafted or applied, any new screening questions, and any edit the user made to a draft along with what it shows about their voice. Write only what happened or what the user confirmed. When the file passes about 150 lines, fold the oldest Company history lines into a dated one-line summary per company.
+Then update `memory.md`: one Company history line per role that was drafted or applied, any new screening questions (including every cover-letter request a form showed, with its prompt and limit), and any edit the user made to a draft along with what it shows about their voice. Write only what happened or what the user confirmed. When the file passes about 150 lines, fold the oldest Company history lines into a dated one-line summary per company.

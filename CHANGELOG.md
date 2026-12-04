@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.2.0] — Cover letters, end to end
+
+**Cover letters, end to end.** Nothing changes for existing profiles: a `rules.md` without a `cover_letters` line runs `always`, so a letter is still drafted for every APPLY and PRIORITY APPLY role.
+
+- **Detection.** While reading each JD, the batch tags Notes with `CL: required`, `CL: prompt "<ask>"`, `CL: optional` or `CL: unknown`, and adds `apply: email <address>` for email applications. The run report counts them and lists letters still waiting on the user. No tracker schema change, so existing trackers keep working.
+- **`cover_letters: always | when-asked`** in `rules.md`. Under `when-asked`, letters are drafted for `required`, `prompt` and email routes, and on demand when a form shows a cover-letter field. Setup asks, and the region packs say which markets expect letters.
+- **Letters built from the posting.** `tailor` maps the posting's top three requirements to confirmed profile lines and writes the letter from that map. Gaps stay out of the letter and go to the user. No invented motivation, no unsourced praise of the employer, no feelings the user didn't state. The map is shown in the hand-back.
+- **Reads like a person wrote it.** A check against AI tells: specific opening, no sentence that would fit any company, banned stock phrases, no contrast frames, triplets or punchline paragraphs, varied rhythm. The user's voice notes and past edits win. An installed de-AI skill runs as a last pass, followed by a fresh truth check.
+- **Gaps on stretch roles.** When the missing requirement is central or the prompt asks about it, the letter names it in one sentence with the nearest true thing at its real size, and never relabels experience beyond the profile. The letter never claims the role offers something the posting doesn't mention. `cover-letter.md` holds only the letter. Found and fixed through an old-vs-new blind benchmark.
+- **Formats in `tailor`.** Every letter now ships as `cover-letter.md` (the source), an upload file (PDF by default, `.docx` when the portal takes only Word, named `<Full-Name>-Cover-Letter-<Company>`), and `cover-letter.txt`, paste-ready plain text with a character count that gets cut to a form's limit by whole sentences. Email routes also get `cover-email.txt` with a subject line; the user sends it. A letter with a prompt must answer that prompt.
+- **Operator.** New `COVER LETTER` handoff line and stop. The operator uploads the approved file or pastes the approved text exactly. It stops when none was drafted, when the field asks its own question, when the text runs over the limit, or when the slot rejects the file type, and reports the field's type, label, prompt, limit and accepted file types. Explore mode records cover-letter fields.
+- **Learning loop.** Whenever a form shows a cover-letter field, the lead updates the row's `CL:` tag, adds a Cover letter section to the ATS playbook, and notes the request under Screening questions seen in `memory.md`.
+- **Guided fill.** The fill card carries the cover letter (upload file or paste text with its count), and a cover-letter field the card doesn't cover gets drafted on the spot.
+- **Region packs** gain a Cover letters section: Germany's Anschreiben, UK supporting statements, US and India norms, email applications in India.
+- Design note in `references/roles.md`: cover letters stay with the lead rather than a separate agent, because they depend on the profile, voice notes and company card the lead already holds.
+
 ## [1.1.0] — Agents, candidate memory and guided fill
 
 **Nothing changes for existing profiles.** A v1.0.0 profile has no `mode` or `board_apply` line, so it runs exactly as before: single thread, its own batch size, and assisted-apply filling forms wherever it used to. The run mentions the new settings once; they turn on only when the user adds them.

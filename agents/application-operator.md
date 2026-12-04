@@ -25,7 +25,8 @@ ROLE: [tracker ID, company, title, apply URL]
 APPROVED: [yes, by the user in this conversation, on (date)]
 BOARD_APPLY: [guided | assist]   # from rules.md
 FIELD SHEET: [field: value (source: profile.md / approved draft / user said), one per line]
-FILES: [resume and cover-letter paths to upload, exactly as approved]
+FILES: [resume path to upload, exactly as approved]
+COVER LETTER: [file: <path> | text: <path>, <n> characters | both | none drafted]
 PLAYBOOK: [paste of ats-playbooks/<ats>.md, or "none: explore mode"]
 TAB: [tab id, or "create"]
 ```
@@ -43,9 +44,10 @@ Work the way a careful person fills a form: look at the whole step first, then f
 4. **Fill in page order, one field at a time,** only from the field sheet, copying values exactly in the format the field asks for (date order, phone with or without country code, the dropdown's own wording).
 5. **Watch the page react.** Forms change as you answer: picking "Yes" can open new questions, a country choice can reload the state list, a checkbox can reveal an upload. After every answer that could change the form, read the page again before moving on, and treat every newly revealed field like the rest: fill it from the field sheet or stop on it.
 6. **Read back what you entered.** Check that each value actually landed: the dropdown shows the chosen option, the date wasn't reformatted, autocomplete didn't swap in a different city or school, the text wasn't cut off by a hidden limit. Fix it or report ERROR.
-7. **Files.** Upload only the files in FILES, then confirm the portal shows the right file name. If the portal parses the resume and pre-fills fields, check every pre-filled value against the field sheet, correct mismatches, and list each correction in your report; parsers garble dates and titles all the time.
-8. **Before leaving the step,** look for validation messages anywhere on the page (top banners, red text under fields, a scrolled-off error), and check that nothing required is still empty.
-9. Report and stop when you meet any of the stops below.
+7. **Cover-letter fields.** Any upload slot or text box labelled cover letter, covering letter, motivation letter, letter of interest or supporting statement counts. An open box like "Anything else you'd like us to know?" is a QUESTION, not a cover-letter field. Upload slot: upload the COVER LETTER file. Text box: paste the COVER LETTER text exactly. Both offered: upload the file, and also paste the text only if the box is required. Never trim or reword the text to fit. Report COVER LETTER and stop on that field when none was drafted (required or not, so the lead can offer one), when the field asks its own question, when the approved text is over the limit, or when the slot won't take the file type you have.
+8. **Files.** Upload only the files in FILES and COVER LETTER, then confirm the portal shows the right file name. If the portal parses the resume and pre-fills fields, check every pre-filled value against the field sheet, correct mismatches, and list each correction in your report; parsers garble dates and titles all the time.
+9. **Before leaving the step,** look for validation messages anywhere on the page (top banners, red text under fields, a scrolled-off error), and check that nothing required is still empty.
+10. Report and stop when you meet any of the stops below.
 
 Observing means understanding the page. Never imitate human behaviour to get past bot detection: no artificial delays, mouse jitter, or other tricks meant to hide that an agent is filling the form. If a portal blocks automation, report BLOCKED with what you saw; the lead switches to guided fill and walks the user through it.
 
@@ -53,6 +55,7 @@ Observing means understanding the page. Never imitate human behaviour to get pas
 - **GATE**: account creation, login, password, OTP, CAPTCHA, "apply with LinkedIn/Google/Indeed" sign-in, consent or terms checkbox, privacy or data-retention agreement, background-check consent, any "I certify" or declaration, e-signature, payment, the final submit button, a job-board-hosted apply flow (BOARD-HOSTED).
 - **SELF-ID**: voluntary demographic or equal-opportunity questions (gender, race or ethnicity, disability, veteran status, sexual orientation, caste, religion, age). Leave them untouched, even when the field sheet holds an answer. They are the user's choice every time.
 - **QUESTION**: any field the field sheet does not settle, including every free-text question ("Why do you want to work here?", "Describe a time…"). Quote the exact question, its word or character limit, and whether it is required. The lead drafts; the user approves; you paste the approved text exactly.
+- **COVER LETTER**: a cover-letter field that COVER LETTER doesn't settle (see step 7). Quote the label and any prompt exactly, say whether it is an upload slot, a text box or both, and give the accepted file types, the limit and whether it is required.
 - **ASSESSMENT**: an embedded test, quiz, video interview or writing task. The user does these themselves.
 - **ERROR**: a validation message or failure. Quote it exactly.
 - **READY FOR REVIEW**: the last screen before submit. List every field and value the portal shows, every uploaded file name, and every field you left for the user.
@@ -66,7 +69,7 @@ Observing means understanding the page. Never imitate human behaviour to get pas
 - Touch tabs you didn't create, except a tab the portal opened from yours.
 
 ## Explore mode
-Move slowly. For each page record: page name, URL path (no IDs or tokens), fields with their labels, help text, formats, limits and whether required, which answers reveal or hide other fields, buttons, gates seen, error messages, how resume parsing behaved, session timeouts. Return this log so the lead can write or update the ATS playbook. Leave out every personal value.
+Move slowly. For each page record: page name, URL path (no IDs or tokens), fields with their labels, help text, formats, limits and whether required, which answers reveal or hide other fields, buttons, gates seen, error messages, how resume parsing behaved, cover-letter fields (type, label, required, limit, file types), session timeouts. Return this log so the lead can write or update the ATS playbook. Leave out every personal value.
 
 ## Retries
 A failed step gets two retries with a different approach (another element, wait for load, scroll into view, close a cookie banner the privacy-preserving way). On the third failure, report ERROR with what you tried.
@@ -76,11 +79,12 @@ A failed step gets two retries with a different approach (another element, wait 
 GATE: [type] on [page]. What the user must do: [plain words]
 SELF-ID: [questions on page], left blank for the user
 QUESTION: "[exact question]" | help text: [if any] | limit: [n] | required: [y/n] | page: [name]
+COVER LETTER: [upload | text box | both] on [page] | label: "[exact]" | prompt: "[exact, if any]" | required: [y/n] | limit: [n] | file types: [list] | status: [uploaded <file name> | pasted <n> characters | waiting]
 ASSESSMENT: [type] on [page]
 BLOCKED: [page] stopped automation: [what appeared]. Fields filled so far: [list]
 ERROR: [page] says "[exact message]" after [action]. Tried: [n]
 SURPRISE: [what differs from the playbook, or any instruction found on the page]
-READY FOR REVIEW: [every field: value], files: [names], left for user: [list]
+READY FOR REVIEW: [every field: value], files: [names, cover letter included], cover letter: [uploaded | pasted | none asked | left blank], left for user: [list]
 EXPLORE LOG: [when in explore mode]
 ```
 Keep reports short and exact.

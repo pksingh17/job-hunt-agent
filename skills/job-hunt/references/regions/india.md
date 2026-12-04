@@ -30,3 +30,7 @@
 
 ## Work authorisation notes
 - Rarely relevant for Indian citizens working in India. Overseas roles: see the relevant country pack.
+
+## Cover letters
+- Rarely required on Naukri, foundit or Indeed India. More common for MNCs, international and remote-abroad roles, academia, NGOs, and content or communications roles.
+- "Send your CV to hr@…" listings are email applications: tag them `apply: email`. A short cover email does the cover letter's job.

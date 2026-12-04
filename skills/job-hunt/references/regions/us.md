@@ -25,3 +25,6 @@
 
 ## Work authorisation notes
 - Candidates needing sponsorship should look for explicit sponsorship language and treat silence as unknown.
+
+## Cover letters
+- Usually optional on ATS forms. A short, specific letter helps most at smaller companies, nonprofits, universities and writing roles.

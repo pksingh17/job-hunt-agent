@@ -28,6 +28,7 @@ What the agent has learned while working for this person, so each application bu
 ## Screening questions seen
 <!-- New questions and where the approved answer lives. Approved answers themselves go to profile.md under Standard answers. -->
 <!-- - "Are you comfortable with a 3-month probation?" | Workday, Acme | answer in profile.md -->
+<!-- - Cover letter, text box, 2,000 characters, required, prompt "Why climate tech?" | Greenhouse, Northwind | letter in applications/14-northwind-editor/ -->
 -
 
 ## Things the user said not to do again

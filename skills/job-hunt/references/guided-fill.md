@@ -21,6 +21,10 @@ Ready to paste (copy exactly):
   Notice period:    [value]
   ...
 
+Cover letter:
+  Upload:  [file name]   or   Paste: cover-letter.txt ([n] characters)
+  [or "none drafted": if the form asks for one, tell me on that page and I'll draft it]
+
 Approved answers:
   "[question as the portal words it, or as expected]"
   → [approved text]   ([n] characters; limit [n] if known)
@@ -38,13 +42,14 @@ Watch for:
 
 - **Stuck on a field?** The user pastes the question or a screenshot. Explain what the field wants in plain words, give the value from the card, and flag the format.
 - **A new question appears.** If the profile or an approved answer covers it, give the value. If not, draft it with `tailor` in the user's voice, show it, and let the user edit. Once confirmed, it goes into `profile.md` under Standard answers and the question goes into `memory.md`.
+- **A cover-letter field appears.** Ask whether it is an upload slot or a text box, its limit, whether it is required, and any question it asks. If an approved letter fits, point to the file or the paste text. If not, draft one with `tailor` for that exact field and let the user approve it. Then update the row's `CL:` tag and the playbook, and note the request in `memory.md`.
 - **Pre-filled values.** Remind them to check what the resume parser filled: dates, titles and employers come out garbled often.
 - **Screenshots.** When the user shares a screenshot of a page, read every visible field against the card and point to anything wrong, missing or out of format, by field name.
 - **Keep the place.** If they say "next page", move to the next block of the card.
 
 ## 3. Before they press submit: the review check
 
-Ask for a screenshot of the review screen, or the text of it, and check it line by line against the card: every value, both files attached and correctly named, nothing required left empty, no answer cut off at a limit. Say plainly "looks right, you can submit" or name exactly what to fix.
+Ask for a screenshot of the review screen, or the text of it, and check it line by line against the card: every value, the resume and any cover letter attached and correctly named, pasted letter text complete, nothing required left empty, no answer cut off at a limit. Say plainly "looks right, you can submit" or name exactly what to fix.
 
 ## 4. After
 

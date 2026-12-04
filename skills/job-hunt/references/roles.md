@@ -18,6 +18,8 @@ A profile from before v1.1.0 has no `mode` line. Run it as `lite`, which is exac
 | **application-operator** agent | Sonnet | Fills one approved application on the employer's site or ATS (or, under `board_apply: assist`, a job-board apply flow the user opened), explores unknown portals, reports gates, questions and the review screen | Gates, self-ID questions, writing answers, submit, job-board-hosted apply flows unless `board_apply: assist` |
 | **tracker.py** | Code | Adds and updates tracker rows, totals, duplicate checks | Choosing scores |
 
+Cover letters stay with the lead on purpose. A letter depends on `profile.md`, the Voice notes and the company card, all of which the lead already holds, and the lead has to truth-check it whoever writes it. A separate letter agent would start cold and duplicate that context for no gain.
+
 The lead is the only writer to the tracker, `profile.md`, `memory.md` and the ATS playbooks. Agents return text; the lead decides what gets saved. That keeps parallel work from colliding and keeps every saved fact checked.
 
 Model choice lives in each agent file's `model:` line. Users on large plans can raise it; the shipped defaults suit most paid plans.
@@ -40,7 +42,8 @@ ROLE: [tracker ID, company, title, apply URL]
 APPROVED: yes, by the user in this conversation, on [date]
 BOARD_APPLY: [guided | assist, from rules.md]
 FIELD SHEET: [field: value (source)]
-FILES: [approved resume and cover letter paths]
+FILES: [approved resume path]
+COVER LETTER: [file: <path> | text: <path>, <n> characters | both | none drafted]
 PLAYBOOK: [paste of ats-playbooks/<ats>.md, or "none: explore mode"]
 TAB: [tab id, or "create"]
 ```
@@ -53,6 +56,7 @@ The field sheet holds only confirmed facts from `profile.md`, approved draft tex
 - **GATE: BOARD-HOSTED** (only under `board_apply: guided`) or **BLOCKED**: switch to guided fill (`references/guided-fill.md`). Build the fill card, give it to the user with the link, and stay with them through the form and the review check. For BLOCKED, tell them which fields the operator already filled so they can check those first.
 - **SELF-ID**: tell the user these questions are waiting and are theirs to answer or decline.
 - **QUESTION** on free text: draft with `tailor`, following the Voice notes in `memory.md`, show the user, and send back only the approved wording. Add a confirmed new answer to `profile.md` under Standard answers and note the question in `memory.md`.
+- **COVER LETTER**: when none was drafted, or the field asks its own prompt, draft one with `tailor` now, using the field's prompt, limit and file types. When the approved text is over the limit, have `tailor` cut it. Either way, show the user and send back only the version they approve. Then replace the row's `CL:` tag with what the form showed, add the field to the playbook's Cover letter section, and note the request under Screening questions seen in `memory.md`.
 - **ASSESSMENT**: hand to the user; note the deadline in the tracker.
 - **ERROR** after three tries: look at the page yourself and give a new plan, or ask the user with a plain question.
 - **READY FOR REVIEW**: show the user every field the operator listed, side by side with the approved drafts. The user checks and presses submit. Only after the user says it went through: set status `Applied`, update `memory.md`, update the playbook.

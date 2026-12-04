@@ -24,3 +24,6 @@
 
 ## Work authorisation notes
 - Non-EU candidates should check the EU Blue Card and skilled-worker routes on official German government sites. Thresholds change, so verify current figures at the time of applying.
+
+## Cover letters
+- An Anschreiben (cover letter) is still widely expected as part of the Bewerbungsunterlagen: one page, formal, addressed to a named contact when the listing gives one. Treat it as `CL: required` unless the listing says a letter isn't needed, which some tech and English-language employers now do.
